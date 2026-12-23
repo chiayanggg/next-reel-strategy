@@ -196,6 +196,14 @@ h3{font-size:clamp(16px,1.67vw,25px);line-height:1.23;letter-spacing:-.025em}
 .sheet-detail .eyebrow{margin-bottom:4px}
 .sheet-detail p:not(.eyebrow){font-size:clamp(11px,1vw,14px);color:var(--muted)}
 .sheet-detail p+p{margin-top:3px}
+.team-grid,.submission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,15px)}
+.team-grid h3 small{display:block;margin-top:3px;font-size:.64em;font-weight:600;color:var(--muted)}
+.submission-grid h3{margin-bottom:5px}
+.submission-grid .card{padding:clamp(8px,1.05vw,15px)}
+.submission-grid .card p{line-height:1.36}
+.memo-timeline .step{background:#f2ecee}
+.memo-timeline .step:nth-child(3){background:var(--blush)}
+.memo-timeline .step:last-child{background:var(--mint)}
 html[lang=en] .cover-copy .subtitle{font-size:clamp(22px,3.02vw,43px)}
 html[lang=en] .bar{grid-template-columns:minmax(86px,1fr) 1.7fr 44px}
 @media(max-width:680px){
@@ -203,6 +211,7 @@ html[lang=en] .bar{grid-template-columns:minmax(86px,1fr) 1.7fr 44px}
   .topbar .toolbar{justify-content:flex-end;gap:5px}
   .market-context{align-items:flex-start}
   .sheet-detail{grid-template-columns:1fr;gap:4px}
+  .team-grid,.submission-grid{grid-template-columns:1fr}
 }
 @media print{.sheet .data-table{min-width:0}.sheet-toolbar button{display:none}}
 
@@ -457,14 +466,37 @@ html[lang=en] .bar{grid-template-columns:minmax(86px,1fr) 1.7fr 44px}
         ].map(([n,title,body,tone]) => `<article class="card ${tone}"><strong class="stat">${n}<span class="stat-suffix"> / 10</span></strong><div class="metric-track" style="--track:${n*10}%" aria-hidden="true"><i></i></div><h3>${title}</h3><p>${body}</p></article>`).join("")}
       </div>
       ${steps([[tr("第 1 周","Week 1"),tr("访谈、招募、记录原流程用时。","Interview, recruit and time the existing workflow.")],[tr("第 2 周","Week 2"),tr("交付首张卡，登记采用理由。","Deliver the first card and log adoption reasons.")],[tr("第 3 周","Week 3"),tr("给不同人同一市场信号，检查方向是否随账号变化。","Give different users the same signal and check that directions change with account context.")],[tr("第 4 周","Week 4"),tr("复盘发布、回访、付费及数据成本。","Review publishing, return, payment and data costs.")]])}`],
-    ["团队待定事项","Team decisions", () => `
-      ${head(tr("13 · 本轮待定","13 · Team decisions"),tr("确认 V2 范围与验证负责人","Agree on V2 scope and owners"),tr("开会时可用同一条市场信号切换两个客户，再在竞品页对照现有替代。","In the meeting, apply the same market signal to two customers, then compare alternatives in the competitor grid."))}
-      <div class="cards enter">
-        ${card(tr("产品负责人","Product owner"),tr("确认数据决策卡是试点交付；确定方向、证据和复盘指标的最低验收标准。","Confirm decision cards as the pilot deliverable and agree minimum standards for options, evidence and review metrics."),"tint")}
-        ${card(tr("客户验证负责人","Customer validation owner"),tr("定创作者和品牌样本名单，优先找真有选题任务或有邀约的人。","Select creator and brand participants who have a real idea to evaluate or an invitation to review."),"sage")}
-        ${card(tr("技术负责人","Technical owner"),tr("验证 Instagram 字段与权限。搭建指标与来源的最小数据层，准备用来选择模型的评估样本。","Validate Instagram fields and permissions. Build the minimum data layer for metrics and sources, then prepare evaluation cases for model selection."),"lavender")}
+    ["团队与任务分工","Team and task distribution", () => `
+      ${head(tr("13 · 团队分工","13 · Team and task distribution"),tr("四人团队的提交分工","Who owns each part of the submission"),tr("CY 统筹产品和提交，Y Hash 负责市场与商业分析，WC 和 Oscar 共同负责技术实现。","CY leads product and submission. Y Hash leads market and commercial analysis. WC and Oscar share technical implementation."))}
+      <div class="team-grid enter">
+        ${card("CY <small>Chia Yang</small>",tr("负责问题陈述、解决方案、12–24 个月路线图及整份 pitch 的叙事和视觉。整合团队交付、审阅成稿并提交。","Owns the problem statement, solution, 12–24-month roadmap, pitch narrative and visual polish. Integrates the team's work, reviews the final package and submits it."),"tint",tr("产品与提交统筹","Product and submission lead"))}
+        ${card("Y Hash <small>Yun Han</small>",tr("负责 Go-to-Market、BMC、定价和收入假设、市场规模与时间序列分析，以及竞品对照。把数据、来源和财务假设交给 CY。","Owns go-to-market, the Business Model Canvas, pricing and revenue assumptions, market sizing and time-series analysis, and competitor research. Provides CY with sources and financial inputs."),"sage",tr("市场与商业分析","Market and commercial analysis"))}
+        ${card("WC <small>文昌</small>",tr("与 Oscar 共同负责技术实现，交付可演示的 MVP。MVP 赶不及时，交付可点击、能走通核心流程的 UI 原型。","Co-owns technical implementation and the demonstrable MVP with Oscar. If the MVP is not ready, deliver a clickable UI prototype that covers the core workflow."),"lavender",tr("技术实现 · 共同负责","Technical implementation · Co-owner"))}
+        ${card("Oscar",tr("与 WC 共同负责 MVP／UI 和演示准备。交付可访问的链接、简短演示步骤，并核对核心流程能否复现。","Co-owns the MVP or UI with WC and prepares the demo. Provides an accessible link and a short walkthrough, and checks that the core flow can be reproduced."),"lavender",tr("技术实现 · 共同负责","Technical implementation · Co-owner"))}
+      </div>`],
+    ["Pitch 提交清单","Pitch submission checklist", () => `
+      ${head(tr("14 · Pitch 提交清单","14 · Pitch submission checklist"),tr("提交材料与对应负责人","Submission materials and their owners"))}
+      <div class="submission-grid enter">
+        ${card(tr("问题陈述、方案及工作原理","Problem, solution and how it works"),tr("CY · 沿用已确认的定位和方案，补上用户如何从数据走到决策。","CY · Use the agreed problem and solution, and explain how users go from data to a decision."),"tint")}
+        ${card(tr("产品／方案演示","Product and solution demo"),tr("WC ＋ Oscar · MVP 优先，最低交付可点击 UI。演示资料标明实际可用的功能。","WC + Oscar · Aim for an MVP. A clickable UI is the minimum deliverable. Clearly identify what works in the demo."),"lavender")}
+        ${card(tr("收入模式与定价","Revenue model and pricing"),tr("Y Hash · 用 BMC 和定价假设说明谁付费、为何付费、如何收费。CY 整合。","Y Hash · Use the Business Model Canvas and pricing assumptions to show who pays, why and how. CY integrates the material."),"sage")}
+        ${card(tr("Go-to-Market 与市场依据","Go-to-market and market evidence"),tr("Y Hash · 提供目标客户、获客渠道、市场规模、历史趋势和竞品。注明数据时间、来源和推算口径。","Y Hash · Cover target customers, acquisition channels, market size, historical trends and competitors. Include dates, sources and estimation methods."),"sage")}
+        ${card(tr("当前进展与验证数据","Current traction"),tr("CY 汇总，团队提供证据 · 核实截至何日的用户、试点或收入。如暂无可核实数字，写清进展与下一验证点。","CY consolidates team evidence. Verify dated user, pilot or revenue figures. If verified figures are unavailable, report the current stage and the next validation milestone."),"tint")}
+        ${card(tr("未来 12–24 个月路线图","12–24-month roadmap"),tr("CY · 列产品、试点和商业验证里程碑，由 WC 与 Oscar 核对实现顺序和依赖。","CY · Outline product, pilot and commercial milestones. WC and Oscar check implementation order and dependencies."),"tint")}
+        ${card(tr("团队","Team"),tr("CY · 汇总 CY、Y Hash、WC、Oscar 的角色和交付范围。","CY · Present the roles and deliverables of CY, Y Hash, WC and Oscar."))}
+        ${card(tr("融资申请 · 仅在申报资金时","Fundraising · If requesting funds"),tr("CY 汇总，Y Hash 提供财务依据 · 写清申请金额、资金用途及将支持的里程碑。","CY owns the ask, with financial inputs from Y Hash. State the amount, use of funds and milestones it would support."))}
+      </div>`],
+    ["讨论 Memo 与交付时间","Discussion memo and handoff dates", () => `
+      ${head(tr("15 · 讨论 Memo","15 · Discussion memo"),tr("29 号最晚交齐，30 号留给复核和修正","Hand everything over by the 29th. Keep the 30th for review and fixes."),tr("每个负责人把可直接使用的材料交给 CY，并标明来源、交付状态和待确认事项。","Each owner sends CY submission-ready material with sources, delivery status and any open questions."))}
+      <div class="memo-timeline enter">
+        ${steps([
+          [tr("28 号 · 目标交付","28th · Target handoff"),tr("提交市场及商业资料、可用演示、产品文案与路线图。","Deliver market and business material, a usable demo, product copy and roadmap.")],
+          [tr("29 号 · 最晚交齐","29th · Final handoff"),tr("CY 收齐材料、检查完整性和链接，整理需要修改的事项。","CY collects all inputs, checks the package and links, and lists required fixes.")],
+          [tr("30 号 · 缓冲与定稿","30th · Buffer and final review"),tr("CY 审阅与整合。各负责人当天完成修正，核对演示和数字后锁定最终稿。","CY reviews and compiles. Owners fix issues that day. Verify the demo and figures, then lock the final package.")],
+          [tr("31 号 · 正式提交","31st · Submit"),tr("CY 提交最终版本并保留提交确认。","CY submits the final package and saves the confirmation.")],
+        ])}
       </div>
-      ${decision(tr("对照任务：同一个账号、同一封邀约，对比原操作流程和 Next Reel 的决策用时、采用率和理由。","Comparison task: use the same account and invitation to compare decision time, adoption and rationale against the existing workflow."))}`],
+      ${decision(tr("<strong>入围后的准备</strong>　如入围 Digital Evaluator 面试，再细化分工、完善申请材料和准备答辩。本轮先按 Pitch 清单完成提交。","<strong>If shortlisted</strong>　Refine responsibilities, expand the application materials and prepare for the Digital Evaluator interview after shortlisting. For this round, focus on the pitch checklist."))}`],
     ["来源与演示说明","Sources and demo notes", () => `
       ${head(tr("附录 · 资料","Appendix · Sources"),tr("来源与演示说明","Sources and demo notes"),tr("互动示例是产品提案；竞品能力以该行所链接的公开资料为依据。","Interactions illustrate the proposal. Competitor capabilities are based on the public source linked in each row."))}
       <div class="card enter"><ul class="source-grid">
